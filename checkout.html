@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Sagar Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Sagar Store 🛒</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#products">Products</a>
+    </nav>
+</header>
+
+<section class="checkout-page">
+
+    <h1>🧾 Checkout</h1>
+
+    <form onsubmit="placeOrder(event)">
+
+        <h2>Customer Details</h2>
+
+        <input type="text"
+               id="customerName"
+               placeholder="Full Name"
+               required>
+
+        <input type="tel"
+               id="mobile"
+               placeholder="Mobile Number"
+               pattern="[0-9]{10}"
+               required>
+
+        <input type="email"
+               id="email"
+               placeholder="Email Address"
+               required>
+
+        <textarea id="address"
+                  placeholder="Enter your full address"
+                  required></textarea>
+
+        <h2>Payment Method</h2>
+
+        <label>
+            <input type="radio"
+                   name="payment"
+                   value="COD"
+                   checked>
+            Cash on Delivery
+        </label>
+
+        <label>
+            <input type="radio"
+                   name="payment"
+                   value="Online">
+            Online Payment (Demo)
+        </label>
+
+        <div class="checkout-total">
+            Total Amount:
+            ₹<span id="checkout-total">0</span>
+        </div>
+
+        <button type="submit">
+            Place Order
+        </button>
+
+    </form>
+
+</section>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let total = 0;
+
+cart.forEach(function(item) {
+    total += item.price * item.quantity;
+});
+
+document.getElementById("checkout-total").innerText = total;
+
+
+function placeOrder(event) {
+
+    event.preventDefault();
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        window.location.href = "index.html";
+        return;
+    }
+
+    let name = document.getElementById("customerName").value;
+
+    alert(
+        "🎉 Order Placed Successfully!\n\n" +
+        "Thank you, " + name + "!\n" +
+        "Order Amount: ₹" + total
+    );
+
+    localStorage.removeItem("cart");
+
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

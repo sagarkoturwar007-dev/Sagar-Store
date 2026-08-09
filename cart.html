@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart - Sagar Store</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        Sagar Store 🛒
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#products">Products</a>
+    </nav>
+
+</header>
+
+
+<section class="cart-page">
+
+    <h1>🛒 Shopping Cart</h1>
+
+    <div id="cart-items"></div>
+
+<div class="cart-summary">
+
+    <h2>Order Summary</h2>
+
+    <p>
+        Total Items:
+        <span id="total-items">0</span>
+    </p>
+
+    <p>
+        Total Amount:
+        ₹<span id="total-price">0</span>
+    </p>
+<button onclick="window.location.href='checkout.html'">
+    Proceed to Checkout
+</button>
+
+</button>
+
+    <button onclick="window.location.href='index.html'"
+        style="padding:12px 20px; margin:10px; cursor:pointer;">
+    Continue Shopping
+</button>
+
+</div>
+    
+
+</section>
+
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+function displayCart() {
+
+    const cartItems =
+        document.getElementById("cart-items");
+
+    cartItems.innerHTML = "";
+
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML =
+            "<h2>Your cart is empty 🛒</h2>";
+
+        document.getElementById("total-items")
+            .innerText = "0";
+
+        document.getElementById("total-price")
+            .innerText = "0";
+
+        return;
+    }
+
+
+    let total = 0;
+    let totalItems = 0;
+
+
+    cart.forEach(function(item, index) {
+
+        total += item.price * item.quantity;
+
+        totalItems += item.quantity;
+
+
+        cartItems.innerHTML += `
+
+            <div class="cart-item">
+
+                <div>
+                    <h3>${item.name}</h3>
+
+                    <p>
+                        Price: ₹${item.price}
+                    </p>
+                </div>
+
+
+                <div class="quantity">
+
+                    <button
+                        onclick="changeQuantity(${index}, -1)">
+                        −
+                    </button>
+
+                    <span>
+                        ${item.quantity}
+                    </span>
+
+                    <button
+                        onclick="changeQuantity(${index}, 1)">
+                        +
+                    </button>
+
+                </div>
+
+
+                <div>
+
+                    <p>
+                        ₹${item.price * item.quantity}
+                    </p>
+
+                    <button
+                        onclick="removeItem(${index})">
+                        Remove
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+    });
+
+
+    document.getElementById("total-items")
+        .innerText = totalItems;
+
+    document.getElementById("total-price")
+        .innerText = total;
+}
+
+
+
+function changeQuantity(index, change) {
+
+    cart[index].quantity += change;
+
+
+    if (cart[index].quantity <= 0) {
+
+        cart.splice(index, 1);
+    }
+
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+
+    displayCart();
+}
+
+
+
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+
+    displayCart();
+}
+
+
+displayCart();
+
+</script>
+
+</body>
+</html>

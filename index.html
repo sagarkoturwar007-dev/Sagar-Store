@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sagar Store - Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Sagar Store 🛒</div>
+
+    <nav>
+        <nav>
+    <a href="index.html">Home</a>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+
+    <span id="user-area"></span>
+</nav>
+    </nav>
+
+    <button class="cart-btn" onclick="showCart()">
+        🛒 Cart (<span id="cart-count">0</span>)
+    </button>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Welcome to Sagar Store</h1>
+        <p>Everything you need, all in one place.</p>
+        <button onclick="scrollToProducts()">Shop Now</button>
+    </div>
+</section>
+
+<section id="products">
+
+    <h2>Our Products</h2>
+
+    <div class="search-box">
+        <input type="text" id="search"
+               placeholder="Search products..."
+               onkeyup="searchProducts()">
+    </div>
+
+    <div class="categories">
+        <button onclick="filterProducts('all')">All</button>
+        <button onclick="filterProducts('fashion')">Fashion</button>
+        <button onclick="filterProducts('electronics')">Electronics</button>
+        <button onclick="filterProducts('accessories')">Accessories</button>
+    </div>
+
+    <div class="product-container">
+
+        <div class="product" data-category="fashion">
+            <div class="product-image">👕</div>
+            <h3>Men's T-Shirt</h3>
+            <p>₹499</p>
+            <button onclick="addToCart('Men\'s T-Shirt',499)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="fashion">
+            <div class="product-image">👖</div>
+            <h3>Denim Jeans</h3>
+            <p>₹999</p>
+            <button onclick="addToCart('Denim Jeans',999)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="fashion">
+            <div class="product-image">👔</div>
+            <h3>Formal Shirt</h3>
+            <p>₹699</p>
+            <button onclick="addToCart('Formal Shirt',699)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="fashion">
+            <div class="product-image">👟</div>
+            <h3>Sports Shoes</h3>
+            <p>₹1,299</p>
+            <button onclick="addToCart('Sports Shoes',1299)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="fashion">
+            <div class="product-image">🧥</div>
+            <h3>Winter Jacket</h3>
+            <p>₹1,499</p>
+            <button onclick="addToCart('Winter Jacket',1499)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="electronics">
+            <div class="product-image">📱</div>
+            <h3>Smart Phone</h3>
+            <p>₹14,999</p>
+            <button onclick="addToCart('Smart Phone',14999)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="electronics">
+            <div class="product-image">💻</div>
+            <h3>Laptop</h3>
+            <p>₹49,999</p>
+            <button onclick="addToCart('Laptop',49999)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="electronics">
+            <div class="product-image">🎧</div>
+            <h3>Wireless Headphones</h3>
+            <p>₹799</p>
+            <button onclick="addToCart('Wireless Headphones',799)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="electronics">
+            <div class="product-image">⌨️</div>
+            <h3>Keyboard</h3>
+            <p>₹599</p>
+            <button onclick="addToCart('Keyboard',599)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="electronics">
+            <div class="product-image">🖱️</div>
+            <h3>Wireless Mouse</h3>
+            <p>₹399</p>
+            <button onclick="addToCart('Wireless Mouse',399)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="electronics">
+            <div class="product-image">🔊</div>
+            <h3>Bluetooth Speaker</h3>
+            <p>₹899</p>
+            <button onclick="addToCart('Bluetooth Speaker',899)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="electronics">
+            <div class="product-image">📷</div>
+            <h3>Digital Camera</h3>
+            <p>₹8,999</p>
+            <button onclick="addToCart('Digital Camera',8999)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="accessories">
+            <div class="product-image">⌚</div>
+            <h3>Smart Watch</h3>
+            <p>₹1,499</p>
+            <button onclick="addToCart('Smart Watch',1499)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="accessories">
+            <div class="product-image">🎒</div>
+            <h3>College Backpack</h3>
+            <p>₹699</p>
+            <button onclick="addToCart('College Backpack',699)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="accessories">
+            <div class="product-image">🕶️</div>
+            <h3>Sunglasses</h3>
+            <p>₹599</p>
+            <button onclick="addToCart('Sunglasses',599)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="accessories">
+            <div class="product-image">👛</div>
+            <h3>Wallet</h3>
+            <p>₹349</p>
+            <button onclick="addToCart('Wallet',349)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="accessories">
+            <div class="product-image">🧢</div>
+            <h3>Cap</h3>
+            <p>₹249</p>
+            <button onclick="addToCart('Cap',249)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="accessories">
+            <div class="product-image">🧳</div>
+            <h3>Travel Bag</h3>
+            <p>₹1,199</p>
+            <button onclick="addToCart('Travel Bag',1199)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="accessories">
+            <div class="product-image">🧴</div>
+            <h3>Personal Care Kit</h3>
+            <p>₹449</p>
+            <button onclick="addToCart('Personal Care Kit',449)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="fashion">
+            <div class="product-image">🧦</div>
+            <h3>Sports Socks</h3>
+            <p>₹199</p>
+            <button onclick="addToCart('Sports Socks',199)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="fashion">
+            <div class="product-image">🧢</div>
+            <h3>Casual Cap</h3>
+            <p>₹299</p>
+            <button onclick="addToCart('Casual Cap',299)">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<section id="about" class="info">
+    <h2>About Us</h2>
+    <p>
+        Sagar Store is a college E-Commerce project
+        created to demonstrate an online shopping website.
+    </p>
+</section>
+
+<section id="contact" class="info">
+    <h2>Contact Us</h2>
+    <p>Email: sagarstore@example.com</p>
+    <p>Phone: +91 00000 00000</p>
+</section>
+
+<footer>
+    <p>© 2026 Sagar Store | College E-Commerce Project</p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+let loggedIn = localStorage.getItem("loggedIn");
+let user = JSON.parse(localStorage.getItem("user"));
+
+let userArea = document.getElementById("user-area");
+
+if (loggedIn === "true" && user) {
+
+    userArea.innerHTML = `
+        👋 Welcome, ${user.name}
+        <button onclick="logoutUser()">Logout</button>
+    `;
+
+} else {
+
+    userArea.innerHTML = `
+        <a href="login.html">👤 Login</a>
+        <a href="register.html">Register</a>
+    `;
+}
+
+function logoutUser() {
+
+    localStorage.removeItem("loggedIn");
+
+    alert("Logged out successfully!");
+
+    window.location.reload();
+}
+</script>
+<!-- ABOUT US -->
+
+<section id="about" class="info">
+
+    <h2>About Sagar Store</h2>
+
+    <p>
+        Welcome to Sagar Store! 🛒
+        We are a simple online shopping platform
+        created as a college e-commerce project.
+    </p>
+
+    <p>
+        Our website allows users to browse products,
+        add products to cart, register, login and
+        place demo orders.
+    </p>
+
+</section>
+
+
+<!-- CONTACT US -->
+
+<section id="contact" class="info">
+
+    <h2>Contact Us 📞</h2>
+
+    <p>📧 Email: sagarstore@example.com</p>
+
+    <p>📱 Phone: +91 98765 43210</p>
+
+    <p>📍 Location: Maharashtra, India</p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Sagar Store | College E-Commerce Project
+    </p>
+
+</footer>
+</body>
+</html>
